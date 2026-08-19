@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>镜中倒影 · 双生悬疑</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Microsoft Yahei',sans-serif;}
+body{background:#0a080e;color:#c8c0d0;padding:12px;}
+.container{max-width:840px;margin:0 auto;background:rgba(14,10,20,0.95);border-radius:20px;padding:20px;border:2px solid #3a2a4a;}
+h1{text-align:center;color:#d4a0c8;border-bottom:2px solid #3a1a3a;padding-bottom:10px;margin-bottom:10px;font-size:24px;letter-spacing:6px;}
+h1 small{display:block;font-size:11px;color:#8a6a8a;margin-top:3px;letter-spacing:4px;}
+h2{color:#d4a0c8;margin:10px 0 6px;border-left:4px solid #8a4a7a;padding-left:12px;font-size:16px;}
+.box{background:rgba(20,14,24,0.7);border-radius:12px;padding:10px 12px;margin:5px 0;border:1px solid #2a1a2a;}
+.box p{margin:2px 0;line-height:1.7;font-size:13px;color:#c8b8d0;}
+.hide{display:none !important;}
+.btn{display:block;width:100%;padding:10px 0;margin:4px 0;border:none;border-radius:30px;background:#1a1a2a;color:#d0c8e0;font-size:14px;cursor:pointer;border:1px solid #2a2a4a;letter-spacing:2px;}
+.btn:hover:not(:disabled){background:#2a2a4a;}
+.btn:disabled{opacity:0.2;cursor:not-allowed;}
+.btn-gold{background:#2a1a2a;border-color:#4a2a4a;color:#e0c8e0;}
+.btn-gold:hover:not(:disabled){background:#3a2a4a;}
+.btn-sm{padding:4px 14px;width:auto;display:inline-block;margin:2px 0;font-size:12px;}
+.btn-vote{padding:8px 0;margin:3px 0;font-size:13px;background:#1a1a2a;border-color:#2a2a3a;}
+.btn-vote:hover:not(:disabled){background:#2a2a4a;}
+.btn-vote.selected{background:#3a2a4a;border-color:#6a3a6a;}
+.btn-vote:disabled{opacity:0.15;}
+.red{color:#e8a0a0;}.green{color:#90d0a0;}.gold{color:#d4b080;}.cyan{color:#70c0e0;}.pink{color:#e8a0c8;}.purple{color:#c090d0;}
+.tip{color:#8a7a9a;font-size:11px;background:#0a0a12;padding:2px 10px;border-radius:20px;display:inline-block;border:1px solid #1a1a2a;}
+.badge-group{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;margin:3px 0;}
+.badge{background:#0a0a12;padding:2px 10px;border-radius:20px;font-size:10px;border:1px solid #2a2a3a;color:#8a7a9a;}
+.secret-script{background:#0a0a12;border-left:4px solid #8a4a7a;padding:10px 14px;margin:6px 0;border-radius:12px;border:1px solid #1a1a2a;max-height:400px;overflow-y:auto;}
+.secret-script h3{color:#d4a0c8;border-bottom:1px dashed #2a1a2a;padding-bottom:4px;margin-bottom:4px;font-size:14px;}
+.secret-script p{color:#b8a8c0;line-height:1.6;margin:2px 0;font-size:12px;}
+.secret-script strong{color:#e0c8e0;}
+.timeline-block{background:#0a0a12;padding:4px 10px;border-radius:10px;margin:3px 0;font-size:11px;border-left:3px solid #5a2a5a;color:#8a7a9a;}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+@media(max-width:600px){.role-grid{grid-template-columns:1fr;}}
+.chat-card{background:#0a0a12;border-radius:12px;padding:8px 12px;margin:4px 0;border-left:4px solid #6a3a6a;}
+.chat-card .name{color:#d4a0c8;font-weight:bold;font-size:13px;}
+.chat-card .content{color:#a8a0b8;margin-top:2px;font-size:12px;}
+.chat-card .timeline-mini{background:#06060a;padding:4px 8px;border-radius:8px;margin-top:3px;font-size:10px;border-left:3px solid #3a2a3a;color:#7a6a8a;}
+.question-area{background:#0a0a12;border-radius:12px;padding:10px 12px;margin-top:6px;border:1px solid #1a1a2a;}
+.question-area input,.question-area select{padding:6px 10px;border-radius:30px;border:1px solid #1a1a2a;background:#0e0e1a;color:#d0c8e0;font-size:12px;outline:none;}
+.question-area input::placeholder{color:#4a3a5a;}
+.flex-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.flex-row select{flex:0 0 110px;}
+.flex-row input{flex:1;min-width:80px;}
+.response-box{background:#06060a;border-radius:10px;padding:6px 10px;margin-top:4px;border-left:3px solid #6a3a6a;color:#b8a8c0;font-size:12px;min-height:28px;}
+.footer-note{margin-top:14px;text-align:center;color:#4a3a5a;font-size:10px;border-top:1px solid #0a0a12;padding-top:10px;letter-spacing:4px;}
+.poem{font-style:italic;color:#7a6a8a;text-align:center;padding:3px 0;border-top:1px dashed #1a1a2a;border-bottom:1px dashed #1a1a2a;margin:4px 0;font-size:12px;}
+.quick-btns{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
+.quick-btns button{padding:2px 10px;font-size:10px;background:#0e0e1a;border:1px solid #1a1a2a;border-radius:30px;color:#7a6a8a;cursor:pointer;}
+.quick-btns button:hover{background:#1a1a2a;}
+.vote-status{text-align:center;padding:6px;background:#0a0a12;border-radius:10px;margin:4px 0;font-size:12px;}
+.vote-status .voter{color:#d4a0c8;}
+.share-card{background:#0a0a12;border-radius:12px;padding:8px 12px;margin:4px 0;border-left:3px solid #5a3a5a;}
+.share-card .sname{color:#c090b0;font-weight:bold;font-size:12px;}
+.share-card .sstory{color:#a898a8;font-size:11px;margin-top:2px;line-height:1.5;font-style:italic;}
+.share-card .sline{color:#6a5a6a;font-size:10px;margin-top:2px;border-top:1px dashed #1a1a2a;padding-top:3px;}
+@media(max-width:500px){.container{padding:12px;}}
+</style>
+</head>
+<body>
+<div class="container" id="app">
+<h1>🪞 镜中·倒影 <small>豪门双生</small></h1>
+
+<div id="s0">
+<div class="box" style="text-align:center;">
+<div class="badge-group"><span class="badge">👥 2人</span><span class="badge">⏳ 80-100min</span></div>
+<div class="poem">镜子里的人，不是她。是她妹妹。</div>
+<p style="font-size:13px;">婚礼前三天，林家大小姐林知意失踪了。<br>妹妹林知念被逼替嫁。<br>但新郎沈言川——<span class="red">他早就知道新娘换了。</span></p>
+<p class="tip">📌 角色互斥 · 禁止窥屏</p>
+</div>
+<button class="btn" onclick="go(1)">🪞 走进镜中</button>
+</div>
+
+<div id="s1" class="hide">
+<h2>📜 故事背景</h2>
+<div class="box">
+<p><span class="pink">👗 林知意</span> — 林家大小姐，完美无缺，但失踪了</p>
+<p><span class="purple">🪞 林知念</span> — 双胞胎妹妹，活在姐姐影子里</p>
+<p><span class="cyan">💼 沈言川</span> — 豪门继承人，新娘换了，他装作不知道</p>
+<p><span class="gold">🎭 顾淮</span> — 沈言川好友，暗恋林知意多年</p>
+<p style="margin-top:4px;font-size:12px;color:#6a5a6a;">林家有一面古董镜子，据说能照出「真实的心」。</p>
+</div>
+<button class="btn" onclick="go(2)">🎭 选择角色</button>
+</div>
+
+<div id="s2" class="hide">
+<h2>🎭 选择角色</h2>
+<div class="box" style="text-align:center;font-size:12px;color:#8a7a9a;">玩家1选一个 · 玩家2选另一个</div>
+<div class="role-grid">
+<button id="bZhi" class="btn" onclick="pick('Zhi')">👗 林知意</button>
+<div id="sZhi" class="hide secret-script">
+<h3>🔒 林知意 · 绝密剧本</h3>
+<p><strong>人设</strong>：26岁，林家大小姐。</p>
+<p><strong>秘密</strong>：你没有失踪——你藏在别墅地下室里。是顾淮把你藏起来的。你发现沈言川爱的根本不是自己，而是妹妹知念。</p>
+<div class="timeline-block"><strong>时间线</strong><br>婚礼前7天 照镜子，镜中人眨眼<br>婚礼前5天 偷看沈言川手机，他给"知念"发消息<br>婚礼前3天 顾淮来找你，说"你妹妹才是被爱的人"<br>婚礼前2天 躲进地下室<br>婚礼当天 从通风口看妹妹穿着你的婚纱走过</div>
+<p><strong>任务</strong>：隐藏自己没失踪 · 找出镜子的秘密</p>
+</div>
+
+<button id="bNian" class="btn" onclick="pick('Nian')">🪞 林知念</button>
+<div id="sNian" class="hide secret-script">
+<h3>🔒 林知念 · 绝密剧本</h3>
+<p><strong>人设</strong>：26岁，双胞胎妹妹。</p>
+<p><strong>秘密</strong>：沈言川爱的从来就是你。三年前他向你表白，你拒绝了。婚礼前夜，镜子里的人说："你才是真正的林知意。"</p>
+<div class="timeline-block"><strong>时间线</strong><br>婚礼前7天 照镜子，镜中人表情变了<br>婚礼前4天 沈言川说"我知道是你"<br>婚礼前2天 姐姐失踪，你被逼穿婚纱<br>婚礼前1夜 镜子说"你才是林知意"<br>婚礼当天 走向沈言川，他笑了</div>
+<p><strong>任务</strong>：隐藏镜子说话的事 · 找出谁才是真正的林知意</p>
+</div>
+
+<button id="bShen" class="btn" onclick="pick('Shen')">💼 沈言川</button>
+<div id="sShen" class="hide secret-script">
+<h3>🔒 沈言川 · 绝密剧本</h3>
+<p><strong>人设</strong>：28岁，沈氏集团继承人。</p>
+<p><strong>秘密</strong>：你三年前就爱上了林知念。镜子是你放的——是你祖母的遗物，你让它"说话"。</p>
+<div class="timeline-block"><strong>时间线</strong><br>三年前 在画展遇见知念，以为是知意<br>一年前 发现真相，但婚礼已定<br>婚礼前7天 在镜子里装微型投影<br>婚礼前3天 知意失踪，你知道是顾淮干的<br>婚礼当天 看着"知意"走来——你知道那是知念</div>
+<p><strong>任务</strong>：隐藏镜子的秘密 · 保护知念</p>
+</div>
+
+<button id="bGu" class="btn" onclick="pick('Gu')">🎭 顾淮</button>
+<div id="sGu" class="hide secret-script">
+<h3>🔒 顾淮 · 绝密剧本</h3>
+<p><strong>人设</strong>：29岁，沈言川好友，林家世交。</p>
+<p><strong>秘密</strong>：你爱林知意。你把她藏在地下室，是要保护她——如果她出现在婚礼上，会发现沈言川爱的从来不是她。你知道那面镜子是明朝的"照心镜"，能照出真实身份。</p>
+<div class="timeline-block"><strong>时间线</strong><br>童年 和林知意一起长大<br>三年前 发现沈言川爱的是知念<br>婚礼前5天 告诉知意"你妹妹才是被爱的人"<br>婚礼前3天 帮知意躲进地下室<br>婚礼前1夜 照镜子，镜中说"放手吧"<br>婚礼当天 看着知念走向沈言川</div>
+<p><strong>任务</strong>：隐藏知意在地下室 · 找出镜子的真正力量</p>
+</div>
+</div>
+<button class="btn btn-gold" onclick="go(3)">✅ 进入公聊</button>
+</div>
+
+<div id="s3" class="hide">
+<h2>🗣️ 公聊 · 分享与盘问</h2>
+
+<div class="box" style="border-left:4px solid #5a3a5a;">
+<p style="color:#a080a0;font-weight:bold;font-size:12px;">📖 他们说过的话</p>
+<div id="shareArea" style="font-size:12px;color:#8a7a8a;">选择角色后显示...</div>
+</div>
+
+<div class="box">
+<p style="color:#d4a0c8;font-weight:bold;font-size:13px;">💬 盘问NPC</p>
+<div id="chatArea">
+<div class="chat-card"><div class="name">🪞 镜子</div><div class="content" id="chatContent">选择角色后显示...</div></div>
+</div>
+<div class="question-area">
+<div class="flex-row">
+<select id="target"><option value="">选择对象</option></select>
+<input id="question" placeholder="输入问题..." />
+<button class="btn btn-sm" onclick="ask()">🔍</button>
+</div>
+<div class="quick-btns">
+<button onclick="qk('林知意')">👗</button>
+<button onclick="qk('林知念')">🪞</button>
+<button onclick="qk('沈言川')">💼</button>
+<button onclick="qk('顾淮')">🎭</button>
+<button onclick="qk('镜子')">🪞</button>
+</div>
+<div id="resp" class="response-box">💬 选择对象并输入问题...</div>
+</div>
+</div>
+
+<button class="btn" onclick="go(4)">🔎 搜证</button>
+</div>
+
+<div id="s4" class="hide">
+<h2>🔦 公开线索</h2>
+<div class="box">
+<p><strong>婚礼当天</strong></p>
+<p>1. 新郎脱口而出：<span class="gold">"你终于来了。"</span></p>
+<p>2. 新娘在镜子里看到自己身后站着一个人，<span class="gold">和自己一模一样</span></p>
+<p>3. 地下室门反锁，锁上有<span class="gold">三道指纹</span>：顾淮、林知意、未知</p>
+<p style="margin-top:4px;"><strong>旧物证</strong></p>
+<p>4. 沈言川手机里有未发送消息：<span class="gold">"我爱的是你，不是她。"</span></p>
+<p>5. 顾淮笔记本里夹着照片，背面写：<span class="gold">"她永远不会知道。"</span></p>
+<p>6. 林知念日记：<span class="gold">"如果她消失就好了。"</span></p>
+<p>7. 镜子背面刻字：<span class="gold">"照心者，知真伪。"</span></p>
+</div>
+<button class="btn" onclick="go(5)">🪞 核心谜题</button>
+</div>
+
+<div id="s5" class="hide">
+<h2>🪞 核心谜题</h2>
+<div class="box">
+<p><strong style="color:#e8a0c8;">三个未解之谜</strong></p>
+<p>1. 镜子里的「她」是幻觉还是真实存在？</p>
+<p>2. 谁是真正的「林知意」——姐姐还是妹妹？</p>
+<p>3. 顾淮藏起林知意——是保护还是囚禁？</p>
+</div>
+<div class="box">
+<p>🔄 互相提问、找破绽。</p>
+<p class="tip">💡 每个人都知道一些事，但都不完整。</p>
+</div>
+<button class="btn" onclick="go(6)">🗳️ 投票</button>
+</div>
+
+<div id="s6" class="hide">
+<h2>🗳️ 投票</h2>
+<div class="box" style="text-align:center;"><p>谁是真正的「林知意」？</p></div>
+<div class="vote-status" id="vs"><span class="voter">玩家1</span> 未投 | <span class="voter">玩家2</span> 未投</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+<button class="btn btn-vote" id="v1A" onclick="vt(1,'A')">👗 姐姐·知意</button>
+<button class="btn btn-vote" id="v2A" onclick="vt(2,'A')">👗 姐姐·知意</button>
+<button class="btn btn-vote" id="v1B" onclick="vt(1,'B')">🪞 妹妹·知念</button>
+<button class="btn btn-vote" id="v2B" onclick="vt(2,'B')">🪞 妹妹·知念</button>
+<button class="btn btn-vote" id="v1C" onclick="vt(1,'C')">🪞 镜中人</button>
+<button class="btn btn-vote" id="v2C" onclick="vt(2,'C')">🪞 镜中人</button>
+</div>
+<div id="vr" style="display:none;text-align:center;padding:6px;background:#0a0a12;border-radius:10px;margin:4px 0;"><span id="vtxt"></span></div>
+<button class="btn btn-gold" id="rb" onclick="showTruth()" style="display:none;">📖 真相</button>
+</div>
+
+<div id="s7" class="hide">
+<h2>⚡ 真相</h2>
+<div class="box" style="border-left:4px solid #8a4a7a;">
+<p><span class="green" style="font-size:18px;">🪞 真相反转</span></p>
+<p><strong>两个人都是林知意。</strong></p>
+<p>她们不是双胞胎——是<span class="gold">同一个人分裂出来的两个人格</span>。</p>
+<p>那面镜子是明朝"照心镜"，能照出全部自我。林家祖先曾有一位"双重人格"的夫人，镜子为她而造。</p>
+<p>知意是"被爱的那一半"，知念是"爱人那一半"。她们共存了二十六年，彼此不知道对方是假的。</p>
+<p style="margin-top:6px;"><strong style="color:#e8a0c8;">💔 情感真相</strong></p>
+<p>▪ 沈言川爱的是"知念"人格——更真实柔软</p>
+<p>▪ 顾淮暗恋的是"知意"人格——完美耀眼</p>
+<p>▪ 两个男人爱的是同一个人——不同部分</p>
+<p>▪ 婚礼那天，"知念"选择留下，"知意"选择消失</p>
+</div>
+<div class="box">
+<p><strong>📌 结局</strong></p>
+<p>▪ <strong>林知意</strong> · 消失了。有人说在镜子前能看到一个穿白裙的影子。</p>
+<p>▪ <strong>林知念</strong> · 留下了。婚后第一年，她在镜子里只看到自己——第一次觉得自己是完整的。</p>
+<p>▪ <strong>沈言川</strong> · 婚礼当晚他说："我爱的就是你。一直都是。"</p>
+<p>▪ <strong>顾淮</strong> · 离开了。临走前照了最后一次镜子，镜中说："谢谢你保护她。"</p>
+</div>
+<button class="btn" onclick="restart()">🔄 重新开始</button>
+</div>
+
+<div class="footer-note">🪞 镜中倒影，皆是真心。</div>
+</div>
+
+<script>
+var step=0,role=null;
+var steps=["s0","s1","s2","s3","s4","s5","s6","s7"];
+var votes=[null,null];
+var labels={A:'👗 林知意',B:'🪞 林知念',C:'🪞 镜中人'};
+
+var shareStories={
+Zhi:'「所有人都说我是完美的。但我最大的恐惧是——我怕我的影子比我更真实。」',
+Nian:'「我从小活在姐姐影子里。但那天我在镜子里看到了自己——她比姐姐更像我。」',
+Shen:'「我爱上了一个人，但她的名字是错的。婚礼那天我看着她的眼睛——这次没错。」',
+Gu:'「我把她藏起来了，因为我不想让她受伤。但我没想到，她本来就不想被找到。」'
+};
+var shareLines={
+Zhi:'她梳妆台抽屉里有一张被撕碎的照片——照片上的两个人，都是她。',
+Nian:'她的日记里有一页只写了一行字：「我是谁？」',
+Shen:'他的书房有一整面墙的照片——全是她的侧脸。但他分不清哪些是知意，哪些是知念。',
+Gu:'他说过一句话，只有镜子听见了：「我宁愿你恨我，也不想你爱错人。」'
+};
+
+var chatData={
+Zhi:{n:'👗 林知意',s:'林家大小姐，完美新娘。',t:'前7天照镜子→前5天看手机→前3天躲地下室→前2天锁门→当天看妹妹走过'},
+Nian:{n:'🪞 林知念',s:'双胞胎妹妹，活在影子里。',t:'前7天照镜子→前4天见沈言川→前2天穿婚纱→前1夜镜子说话→当天出嫁'},
+Shen:{n:'💼 沈言川',s:'豪门继承人，原本要娶林知意。',t:'三年前相遇→一年前发现真相→前7天装镜子→前3天知意失踪→当天娶知念'},
+Gu:{n:'🎭 顾淮',s:'沈言川好友，林家世交。',t:'童年一起长大→三年前发现真相→前5天告诉知意→前3天藏知意→前1夜照镜子→当天看着一切'}
+};
+
+var kb={
+Zhi:{'知念':'她比我更像「我」。','沈言川':'他爱的是她，不是我。','顾淮':'他把我藏起来…他说是为了保护我。','镜子':'镜子里的人说"你该走了"。','default':'有些事我说不出口。'},
+Nian:{'知意':'她消失了…但我感觉她还在。','沈言川':'他说"我知道是你"…他什么时候知道的？','顾淮':'他看我的眼神…像在找另一个人。','镜子':'镜子里的人说"你才是林知意"。','default':'我不确定自己是谁了。'},
+Shen:{'知念':'我三年前就爱上她了。','知意':'我欠她一个解释。','顾淮':'我知道是他把知意藏起来的。','镜子':'镜子是我放的…那是祖母的遗物。','default':'有些事，说出来就伤人了。'},
+Gu:{'知意':'我爱她，但她不知道。','知念':'她配得上言川。','沈言川':'他比我勇敢。','镜子':'那面镜子是真的…它能照出真实的身份。','default':'我做的事，她永远不会理解。'}
+};
+
+function go(n){ document.getElementById(steps[step]).classList.add('hide'); step=n; document.getElementById(steps[n]).classList.remove('hide'); if(n==3 && role){ genChat(); genShare(); } if(n==6) resetVotes(); window.scrollTo({top:0}); }
+
+function restart(){ step=0; role=null; votes=[null,null]; for(var i=0;i<steps.length;i++){document.getElementById(steps[i]).classList.add('hide');} document.getElementById('s0').classList.remove('hide'); resetBtns(); window.scrollTo({top:0}); }
+
+function pick(key){
+var map={Zhi:['bZhi','sZhi'],Nian:['bNian','sNian'],Shen:['bShen','sShen'],Gu:['bGu','sGu']};
+var b=document.getElementById(map[key][0]); var s=document.getElementById(map[key][1]);
+if(!s.classList.contains('hide')){s.classList.add('hide'); resetBtns(); return;}
+for(var k in map){document.getElementById(map[k][1]).classList.add('hide');}
+s.classList.remove('hide'); role=key;
+for(var i=0;i<['bZhi','bNian','bShen','bGu'].length;i++){var b2=document.getElementById(['bZhi','bNian','bShen','bGu'][i]); b2.disabled=(b2.id!=b.id);}
+b.disabled=false;
+}
+
+function resetBtns(){
+for(var i=0;i<['bZhi','bNian','bShen','bGu'].length;i++){document.getElementById(['bZhi','bNian','bShen','bGu'][i]).disabled=false;}
+for(var k in {Zhi:1,Nian:1,Shen:1,Gu:1}){document.getElementById('s'+k).classList.add('hide');}
+role=null;
+}
+
+function genShare(){
+var area=document.getElementById('shareArea'); var html=''; var keys=Object.keys(shareStories);
+for(var i=0;i<keys.length;i++){if(keys[i]!=role){html+='<div class="share-card"><div class="sname">'+chatData[keys[i]].n.split(' ')[0]+'</div><div class="sstory">'+shareStories[keys[i]]+'</div><div class="sline">'+shareLines[keys[i]]+'</div></div>';}}
+area.innerHTML=html||'<span style="color:#6a5a6a;">无其他角色</span>';
+}
+
+function genChat(){
+var html='', keys=Object.keys(chatData), has=false;
+for(var i=0;i<keys.length;i++){if(keys[i]!=role){has=true;var d=chatData[keys[i]];html+='<div class="chat-card"><div class="name">'+d.n+'</div><div class="content">'+d.s+'</div><div class="timeline-mini">⏳ '+d.t+'</div></div>';}}
+document.getElementById('chatContent').innerHTML=has?html:'<p style="color:#6a8a6a;">无其他角色</p>';
+var sel=document.getElementById('target'); sel.innerHTML='<option value="">选择对象</option>';
+for(var j=0;j<keys.length;j++){if(keys[j]!=role){var opt=document.createElement('option');opt.value=keys[j];opt.textContent=chatData[keys[j]].n;sel.appendChild(opt);}}
+}
+
+function ask(){
+var target=document.getElementById('target').value; var q=document.getElementById('question').value.trim(); var box=document.getElementById('resp');
+if(!target){box.innerHTML='⚠️ 请选择对象！';return;} if(!q){box.innerHTML='⚠️ 请输入问题！';return;}
+var data=kb[target]; var ans=data['default']||'我不太清楚…';
+for(var key in data){if(q.indexOf(key)!=-1){ans=data[key];break;}}
+box.innerHTML='🪞 <strong style="color:#d4a0c8;">'+chatData[target].n+'</strong> 回答：'+ans;
+}
+
+function qk(w){document.getElementById('question').value=w; ask();}
+
+function vt(p,c){if(votes[p-1]!==null)return; votes[p-1]=c; var id='v'+p+c; document.getElementById(id).classList.add('selected'); var all=document.querySelectorAll('#s6 .btn-vote'); for(var i=0;i<all.length;i++){if(all[i].id!==id && all[i].id.startsWith('v'+p)){all[i].disabled=true;}} updateVote(); if(votes[0]!==null && votes[1]!==null){document.getElementById('rb').style.display='block'; document.getElementById('vtxt').innerHTML='玩家1 投给 <span style="color:#d4a0c8;">'+labels[votes[0]]+'</span> ｜ 玩家2 投给 <span style="color:#d4a0c8;">'+labels[votes[1]]+'</span>'; document.getElementById('vr').style.display='block';}}
+
+function updateVote(){var s=document.getElementById('vs');var p1=votes[0]?labels[votes[0]]:'未投';var p2=votes[1]?labels[votes[1]]:'未投';s.innerHTML='<span class="voter">玩家1</span> '+p1+' | <span class="voter">玩家2</span> '+p2;}
+
+function resetVotes(){votes=[null,null]; var all=document.querySelectorAll('#s6 .btn-vote'); for(var i=0;i<all.length;i++){all[i].disabled=false;all[i].classList.remove('selected');} document.getElementById('rb').style.display='none'; document.getElementById('vr').style.display='none'; updateVote();}
+
+function showTruth(){document.getElementById('s6').classList.add('hide'); step=7; document.getElementById('s7').classList.remove('hide'); window.scrollTo({top:0});}
+
+resetBtns();
+</script>
+</body>
+</html>
