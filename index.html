@@ -279,7 +279,7 @@ h2{color:#d4a0c8;margin:8px 0 4px;border-left:4px solid #8a4a7a;padding-left:10p
 </div>
 
 <script>
-var step=0,role=null;
+var step=0, role=null;
 var steps=["s0","s1","s2","s3","s4","s5","s6","s7","s8","s9"];
 var votes=[null,null];
 var labels={A:'林知意',B:'林知念',C:'镜中人',D:'同一个人'};
@@ -442,7 +442,6 @@ function ask(){
 
 function ask2(){
     var target=document.getElementById('target2').value;
-    var q=document.getElementById('    var target=document.getElementById('target2').value;
     var q=document.getElementById('question2').value.trim();
     var box=document.getElementById('resp2');
     if(!target){box.innerHTML='请选择对象！';return;}
@@ -500,7 +499,15 @@ function showTruth(){
     window.scrollTo({top:0});
 }
 
-resetBtns();
+// 页面加载完成后，确保s0可见，其他隐藏
+window.onload=function(){
+    for(var i=0;i<steps.length;i++){
+        if(i==0){document.getElementById(steps[i]).classList.remove('hide');}
+        else{document.getElementById(steps[i]).classList.add('hide');}
+    }
+    resetBtns();
+    document.getElementById('progress').style.width='0%';
+};
 </script>
 </body>
 </html>
